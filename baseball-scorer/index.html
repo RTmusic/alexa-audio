@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baseball Game Scorer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>Baseball Game Scorer</h1>
+            <div class="header-actions">
+                <button id="newGameBtn" class="btn btn-primary">New Game</button>
+                <button id="saveGameBtn" class="btn btn-secondary">Save Game</button>
+                <button id="loadGameBtn" class="btn btn-secondary">Load Game</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Scoreboard Section -->
+            <section class="scoreboard-section">
+                <div class="scoreboard">
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th class="team-name-col">Team</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                                <th>4</th>
+                                <th>5</th>
+                                <th>6</th>
+                                <th>7</th>
+                                <th>8</th>
+                                <th>9</th>
+                                <th class="total-col">R</th>
+                                <th class="total-col">H</th>
+                                <th class="total-col">E</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="awayScoreRow">
+                                <td class="team-name-col" id="awayTeamName">Away</td>
+                                <td id="away-1">-</td>
+                                <td id="away-2">-</td>
+                                <td id="away-3">-</td>
+                                <td id="away-4">-</td>
+                                <td id="away-5">-</td>
+                                <td id="away-6">-</td>
+                                <td id="away-7">-</td>
+                                <td id="away-8">-</td>
+                                <td id="away-9">-</td>
+                                <td class="total-col" id="awayRuns">0</td>
+                                <td class="total-col" id="awayHits">0</td>
+                                <td class="total-col" id="awayErrors">0</td>
+                            </tr>
+                            <tr id="homeScoreRow">
+                                <td class="team-name-col" id="homeTeamName">Home</td>
+                                <td id="home-1">-</td>
+                                <td id="home-2">-</td>
+                                <td id="home-3">-</td>
+                                <td id="home-4">-</td>
+                                <td id="home-5">-</td>
+                                <td id="home-6">-</td>
+                                <td id="home-7">-</td>
+                                <td id="home-8">-</td>
+                                <td id="home-9">-</td>
+                                <td class="total-col" id="homeRuns">0</td>
+                                <td class="total-col" id="homeHits">0</td>
+                                <td class="total-col" id="homeErrors">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Game Status -->
+                <div class="game-status">
+                    <div class="status-item">
+                        <span class="status-label">Inning:</span>
+                        <span id="currentInning">1</span>
+                        <span id="inningHalf" class="inning-indicator">▲</span>
+                    </div>
+                    <div class="count-display">
+                        <div class="count-item">
+                            <span class="count-label">B</span>
+                            <div class="count-dots" id="ballCount">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-label">S</span>
+                            <div class="count-dots" id="strikeCount">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-label">O</span>
+                            <div class="count-dots" id="outCount">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Field and Controls Container -->
+            <div class="field-controls-container">
+                <!-- Baseball Field Visualization -->
+                <section class="field-section">
+                    <div class="baseball-field">
+                        <svg viewBox="0 0 400 400" class="field-svg">
+                            <!-- Outfield grass -->
+                            <path d="M 200 350 L 50 200 A 212 212 0 0 1 350 200 L 200 350 Z" fill="#228B22" stroke="#1a6b1a" stroke-width="2"/>
+
+                            <!-- Infield dirt -->
+                            <path d="M 200 350 L 120 270 L 200 190 L 280 270 Z" fill="#c4a574" stroke="#8b7355" stroke-width="2"/>
+
+                            <!-- Infield grass -->
+                            <circle cx="200" cy="270" r="40" fill="#228B22" stroke="#1a6b1a" stroke-width="1"/>
+
+                            <!-- Base paths -->
+                            <line x1="200" y1="350" x2="120" y2="270" stroke="white" stroke-width="2"/>
+                            <line x1="120" y1="270" x2="200" y2="190" stroke="white" stroke-width="2"/>
+                            <line x1="200" y1="190" x2="280" y2="270" stroke="white" stroke-width="2"/>
+                            <line x1="280" y1="270" x2="200" y2="350" stroke="white" stroke-width="2"/>
+
+                            <!-- Bases -->
+                            <rect x="193" y="343" width="14" height="14" fill="white" id="homePlate" class="base"/>
+                            <rect x="113" y="263" width="14" height="14" fill="white" transform="rotate(45 120 270)" id="firstBase" class="base"/>
+                            <rect x="193" y="183" width="14" height="14" fill="white" transform="rotate(45 200 190)" id="secondBase" class="base"/>
+                            <rect x="273" y="263" width="14" height="14" fill="white" transform="rotate(45 280 270)" id="thirdBase" class="base"/>
+
+                            <!-- Pitcher's mound -->
+                            <circle cx="200" cy="270" r="8" fill="#c4a574" stroke="#8b7355" stroke-width="1"/>
+                            <rect x="196" y="268" width="8" height="4" fill="white"/>
+
+                            <!-- Foul lines extension -->
+                            <line x1="200" y1="350" x2="50" y2="200" stroke="white" stroke-width="2"/>
+                            <line x1="200" y1="350" x2="350" y2="200" stroke="white" stroke-width="2"/>
+
+                            <!-- Fielder positions -->
+                            <circle cx="200" cy="270" r="10" fill="#1e90ff" class="fielder" id="pitcher-pos"/>
+                            <circle cx="200" cy="340" r="10" fill="#1e90ff" class="fielder" id="catcher-pos"/>
+                            <circle cx="130" cy="280" r="10" fill="#1e90ff" class="fielder" id="first-pos"/>
+                            <circle cx="165" cy="230" r="10" fill="#1e90ff" class="fielder" id="second-pos"/>
+                            <circle cx="235" cy="230" r="10" fill="#1e90ff" class="fielder" id="shortstop-pos"/>
+                            <circle cx="270" cy="280" r="10" fill="#1e90ff" class="fielder" id="third-pos"/>
+                            <circle cx="100" cy="150" r="10" fill="#1e90ff" class="fielder" id="left-pos"/>
+                            <circle cx="200" cy="120" r="10" fill="#1e90ff" class="fielder" id="center-pos"/>
+                            <circle cx="300" cy="150" r="10" fill="#1e90ff" class="fielder" id="right-pos"/>
+
+                            <!-- Runner indicators -->
+                            <circle cx="120" cy="270" r="8" fill="#ff4444" class="runner hidden" id="runner-first"/>
+                            <circle cx="200" cy="190" r="8" fill="#ff4444" class="runner hidden" id="runner-second"/>
+                            <circle cx="280" cy="270" r="8" fill="#ff4444" class="runner hidden" id="runner-third"/>
+
+                            <!-- Position labels -->
+                            <text x="200" y="275" class="position-label">P</text>
+                            <text x="200" y="345" class="position-label">C</text>
+                            <text x="130" y="285" class="position-label">1B</text>
+                            <text x="165" y="235" class="position-label">2B</text>
+                            <text x="235" y="235" class="position-label">SS</text>
+                            <text x="270" y="285" class="position-label">3B</text>
+                            <text x="100" y="155" class="position-label">LF</text>
+                            <text x="200" y="125" class="position-label">CF</text>
+                            <text x="300" y="155" class="position-label">RF</text>
+                        </svg>
+                    </div>
+
+                    <!-- Base Runner Controls -->
+                    <div class="runner-controls">
+                        <h3>Runners on Base</h3>
+                        <div class="runner-toggles">
+                            <label class="runner-toggle">
+                                <input type="checkbox" id="runner1st" onchange="gameState.toggleRunner('first')">
+                                <span>1st Base</span>
+                            </label>
+                            <label class="runner-toggle">
+                                <input type="checkbox" id="runner2nd" onchange="gameState.toggleRunner('second')">
+                                <span>2nd Base</span>
+                            </label>
+                            <label class="runner-toggle">
+                                <input type="checkbox" id="runner3rd" onchange="gameState.toggleRunner('third')">
+                                <span>3rd Base</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pitch and Play Controls -->
+                <section class="controls-section">
+                    <!-- Current At-Bat Info -->
+                    <div class="at-bat-info">
+                        <div class="player-info">
+                            <span class="info-label">Batting:</span>
+                            <span id="currentBatter">-</span>
+                        </div>
+                        <div class="player-info">
+                            <span class="info-label">Pitching:</span>
+                            <span id="currentPitcher">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Pitch Controls -->
+                    <div class="control-group">
+                        <h3>Record Pitch</h3>
+                        <div class="pitch-buttons">
+                            <button class="btn pitch-btn ball" onclick="gameState.recordPitch('ball')">Ball</button>
+                            <button class="btn pitch-btn strike" onclick="gameState.recordPitch('strike')">Strike (Called)</button>
+                            <button class="btn pitch-btn strike" onclick="gameState.recordPitch('swinging')">Strike (Swinging)</button>
+                            <button class="btn pitch-btn foul" onclick="gameState.recordPitch('foul')">Foul Ball</button>
+                        </div>
+                    </div>
+
+                    <!-- Hit Controls -->
+                    <div class="control-group">
+                        <h3>Record Hit</h3>
+                        <div class="hit-buttons">
+                            <button class="btn hit-btn single" onclick="gameState.recordHit('single')">Single</button>
+                            <button class="btn hit-btn double" onclick="gameState.recordHit('double')">Double</button>
+                            <button class="btn hit-btn triple" onclick="gameState.recordHit('triple')">Triple</button>
+                            <button class="btn hit-btn homerun" onclick="gameState.recordHit('homerun')">Home Run</button>
+                        </div>
+                    </div>
+
+                    <!-- Out Controls -->
+                    <div class="control-group">
+                        <h3>Record Out</h3>
+                        <div class="out-buttons">
+                            <button class="btn out-btn" onclick="gameState.recordOut('strikeout')">Strikeout</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('groundout')">Ground Out</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('flyout')">Fly Out</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('lineout')">Line Out</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('popout')">Pop Out</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('doubleplay')">Double Play</button>
+                            <button class="btn out-btn" onclick="gameState.recordOut('tripleplay')">Triple Play</button>
+                        </div>
+                    </div>
+
+                    <!-- Other Play Controls -->
+                    <div class="control-group">
+                        <h3>Other Plays</h3>
+                        <div class="other-buttons">
+                            <button class="btn other-btn" onclick="gameState.recordPlay('walk')">Walk (BB)</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('hbp')">Hit By Pitch</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('error')">Error</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('fc')">Fielder's Choice</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('sac')">Sacrifice</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('sb')">Stolen Base</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('cs')">Caught Stealing</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('wp')">Wild Pitch</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('pb')">Passed Ball</button>
+                            <button class="btn other-btn" onclick="gameState.recordPlay('balk')">Balk</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="control-group">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-buttons">
+                            <button class="btn btn-warning" onclick="gameState.undoLastAction()">Undo Last</button>
+                            <button class="btn btn-secondary" onclick="gameState.advanceRunners()">Advance Runners</button>
+                            <button class="btn btn-secondary" onclick="gameState.scoreRun()">Score Run</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom Section: Tabs for Team Management, Play Log, Box Score -->
+            <section class="bottom-section">
+                <div class="tab-container">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="switchTab('teams')">Teams & Lineups</button>
+                        <button class="tab-btn" onclick="switchTab('playlog')">Play-by-Play</button>
+                        <button class="tab-btn" onclick="switchTab('boxscore')">Box Score</button>
+                        <button class="tab-btn" onclick="switchTab('stats')">Statistics</button>
+                    </div>
+
+                    <!-- Teams Tab -->
+                    <div id="teams-tab" class="tab-content active">
+                        <div class="teams-container">
+                            <!-- Away Team -->
+                            <div class="team-panel">
+                                <div class="team-header">
+                                    <input type="text" id="awayTeamInput" class="team-name-input" placeholder="Away Team Name" onchange="gameState.updateTeamName('away', this.value)">
+                                    <span class="team-label">(Away - Batting First)</span>
+                                </div>
+                                <div class="lineup-header">
+                                    <span class="order-col">#</span>
+                                    <span class="name-col">Player Name</span>
+                                    <span class="number-col">No.</span>
+                                    <span class="position-col">Pos</span>
+                                    <span class="actions-col"></span>
+                                </div>
+                                <div id="awayLineup" class="lineup-list">
+                                    <!-- Players will be added here -->
+                                </div>
+                                <button class="btn btn-small btn-add" onclick="addPlayer('away')">+ Add Player</button>
+                            </div>
+
+                            <!-- Home Team -->
+                            <div class="team-panel">
+                                <div class="team-header">
+                                    <input type="text" id="homeTeamInput" class="team-name-input" placeholder="Home Team Name" onchange="gameState.updateTeamName('home', this.value)">
+                                    <span class="team-label">(Home - Batting Second)</span>
+                                </div>
+                                <div class="lineup-header">
+                                    <span class="order-col">#</span>
+                                    <span class="name-col">Player Name</span>
+                                    <span class="number-col">No.</span>
+                                    <span class="position-col">Pos</span>
+                                    <span class="actions-col"></span>
+                                </div>
+                                <div id="homeLineup" class="lineup-list">
+                                    <!-- Players will be added here -->
+                                </div>
+                                <button class="btn btn-small btn-add" onclick="addPlayer('home')">+ Add Player</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Play Log Tab -->
+                    <div id="playlog-tab" class="tab-content">
+                        <div class="play-log-container">
+                            <div class="play-log-header">
+                                <h3>Play-by-Play Log</h3>
+                                <button class="btn btn-small" onclick="exportPlayLog()">Export Log</button>
+                            </div>
+                            <div id="playLog" class="play-log">
+                                <!-- Play entries will be added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Box Score Tab -->
+                    <div id="boxscore-tab" class="tab-content">
+                        <div class="box-score-container">
+                            <h3 id="boxScoreAwayName">Away Team</h3>
+                            <table class="box-score-table">
+                                <thead>
+                                    <tr>
+                                        <th>Player</th>
+                                        <th>Pos</th>
+                                        <th>AB</th>
+                                        <th>R</th>
+                                        <th>H</th>
+                                        <th>RBI</th>
+                                        <th>BB</th>
+                                        <th>SO</th>
+                                        <th>AVG</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="awayBoxScore">
+                                    <!-- Away team stats -->
+                                </tbody>
+                            </table>
+
+                            <h3 id="boxScoreHomeName">Home Team</h3>
+                            <table class="box-score-table">
+                                <thead>
+                                    <tr>
+                                        <th>Player</th>
+                                        <th>Pos</th>
+                                        <th>AB</th>
+                                        <th>R</th>
+                                        <th>H</th>
+                                        <th>RBI</th>
+                                        <th>BB</th>
+                                        <th>SO</th>
+                                        <th>AVG</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="homeBoxScore">
+                                    <!-- Home team stats -->
+                                </tbody>
+                            </table>
+
+                            <h3>Pitching</h3>
+                            <table class="box-score-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pitcher</th>
+                                        <th>Team</th>
+                                        <th>IP</th>
+                                        <th>H</th>
+                                        <th>R</th>
+                                        <th>ER</th>
+                                        <th>BB</th>
+                                        <th>SO</th>
+                                        <th>Pitches</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pitchingBoxScore">
+                                    <!-- Pitching stats -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Tab -->
+                    <div id="stats-tab" class="tab-content">
+                        <div class="stats-container">
+                            <div class="stats-panel">
+                                <h3>Game Statistics</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalPitches">0</span>
+                                        <span class="stat-label">Total Pitches</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalAtBats">0</span>
+                                        <span class="stat-label">At Bats</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalHits">0</span>
+                                        <span class="stat-label">Total Hits</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalStrikeouts">0</span>
+                                        <span class="stat-label">Strikeouts</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalWalks">0</span>
+                                        <span class="stat-label">Walks</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-value" id="totalErrors">0</span>
+                                        <span class="stat-label">Errors</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-panel">
+                                <h3>Pitch Distribution</h3>
+                                <div id="pitchChart" class="chart-container">
+                                    <div class="pitch-bar-chart">
+                                        <div class="bar-item">
+                                            <div class="bar balls" id="ballsBar" style="height: 0%"></div>
+                                            <span class="bar-label">Balls</span>
+                                            <span class="bar-value" id="ballsValue">0</span>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar strikes" id="strikesBar" style="height: 0%"></div>
+                                            <span class="bar-label">Strikes</span>
+                                            <span class="bar-value" id="strikesValue">0</span>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar fouls" id="foulsBar" style="height: 0%"></div>
+                                            <span class="bar-label">Fouls</span>
+                                            <span class="bar-value" id="foulsValue">0</span>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar inplay" id="inplayBar" style="height: 0%"></div>
+                                            <span class="bar-label">In Play</span>
+                                            <span class="bar-value" id="inplayValue">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Game Modal -->
+    <div id="newGameModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Start New Game</h2>
+            <p>Are you sure you want to start a new game? Current game data will be lost unless saved.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('newGameModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="gameState.newGame(); closeModal('newGameModal')">Start New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Game Modal -->
+    <div id="saveGameModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Save Game</h2>
+            <div class="form-group">
+                <label for="saveGameName">Game Name:</label>
+                <input type="text" id="saveGameName" placeholder="Enter a name for this game">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('saveGameModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveGame()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Game Modal -->
+    <div id="loadGameModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Load Game</h2>
+            <div id="savedGamesList" class="saved-games-list">
+                <!-- Saved games will be listed here -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('loadGameModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Player Modal -->
+    <div id="addPlayerModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Add Player</h2>
+            <div class="form-group">
+                <label for="playerName">Player Name:</label>
+                <input type="text" id="playerName" placeholder="Enter player name">
+            </div>
+            <div class="form-group">
+                <label for="playerNumber">Jersey Number:</label>
+                <input type="text" id="playerNumber" placeholder="Enter jersey number">
+            </div>
+            <div class="form-group">
+                <label for="playerPosition">Position:</label>
+                <select id="playerPosition">
+                    <option value="P">Pitcher (P)</option>
+                    <option value="C">Catcher (C)</option>
+                    <option value="1B">First Base (1B)</option>
+                    <option value="2B">Second Base (2B)</option>
+                    <option value="3B">Third Base (3B)</option>
+                    <option value="SS">Shortstop (SS)</option>
+                    <option value="LF">Left Field (LF)</option>
+                    <option value="CF">Center Field (CF)</option>
+                    <option value="RF">Right Field (RF)</option>
+                    <option value="DH">Designated Hitter (DH)</option>
+                </select>
+            </div>
+            <input type="hidden" id="playerTeam">
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('addPlayerModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="savePlayer()">Add Player</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/gameState.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

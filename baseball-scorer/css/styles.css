@@ -1,0 +1,957 @@
+/* Baseball Scorer - Main Stylesheet */
+
+/* CSS Variables */
+:root {
+    --primary-color: #1e3a5f;
+    --secondary-color: #2c5282;
+    --accent-color: #ed8936;
+    --success-color: #38a169;
+    --warning-color: #d69e2e;
+    --danger-color: #e53e3e;
+    --background-color: #f7fafc;
+    --card-background: #ffffff;
+    --text-color: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --field-green: #228B22;
+    --field-dirt: #c4a574;
+    --ball-color: #48bb78;
+    --strike-color: #f56565;
+    --foul-color: #ed8936;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #dd6b20;
+}
+
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--background-color);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.btn-add {
+    background-color: var(--success-color);
+    color: white;
+    margin-top: 0.5rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Scoreboard Section */
+.scoreboard-section {
+    background: var(--card-background);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.scoreboard {
+    overflow-x: auto;
+}
+
+.score-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.score-table th,
+.score-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.score-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.score-table .team-name-col {
+    text-align: left;
+    width: 120px;
+    font-weight: 600;
+}
+
+.score-table .total-col {
+    background-color: #edf2f7;
+    font-weight: 600;
+}
+
+.score-table td {
+    min-width: 35px;
+}
+
+/* Game Status */
+.game-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--background-color);
+    border-radius: 8px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.status-label {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.inning-indicator {
+    color: var(--accent-color);
+}
+
+.count-display {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.count-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.count-label {
+    font-weight: 600;
+    font-size: 1rem;
+    width: 20px;
+}
+
+.count-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    border: 2px solid #a0aec0;
+}
+
+#ballCount .dot.active {
+    background-color: var(--ball-color);
+    border-color: #2f855a;
+}
+
+#strikeCount .dot.active {
+    background-color: var(--strike-color);
+    border-color: #c53030;
+}
+
+#outCount .dot.active {
+    background-color: var(--warning-color);
+    border-color: #b7791f;
+}
+
+/* Field and Controls Container */
+.field-controls-container {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 1rem;
+}
+
+/* Baseball Field */
+.field-section {
+    background: var(--card-background);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.baseball-field {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.field-svg {
+    width: 100%;
+    height: auto;
+}
+
+.fielder {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fielder:hover {
+    r: 12;
+    fill: #1565c0;
+}
+
+.position-label {
+    font-size: 8px;
+    fill: white;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+    font-weight: bold;
+}
+
+.runner {
+    transition: all 0.3s ease;
+}
+
+.runner.hidden {
+    display: none;
+}
+
+.base {
+    transition: fill 0.2s ease;
+}
+
+/* Runner Controls */
+.runner-controls {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.runner-controls h3 {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.runner-toggles {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.runner-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.runner-toggle input {
+    cursor: pointer;
+}
+
+/* Controls Section */
+.controls-section {
+    background: var(--card-background);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.at-bat-info {
+    display: flex;
+    gap: 2rem;
+    padding: 0.75rem;
+    background-color: var(--background-color);
+    border-radius: 4px;
+}
+
+.player-info {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.info-label {
+    color: var(--text-muted);
+}
+
+.control-group {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.control-group h3 {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.pitch-buttons,
+.hit-buttons,
+.out-buttons,
+.other-buttons,
+.quick-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pitch-btn {
+    min-width: 100px;
+}
+
+.pitch-btn.ball {
+    background-color: var(--ball-color);
+    color: white;
+}
+
+.pitch-btn.strike {
+    background-color: var(--strike-color);
+    color: white;
+}
+
+.pitch-btn.foul {
+    background-color: var(--foul-color);
+    color: white;
+}
+
+.hit-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.hit-btn.single { background-color: #4299e1; }
+.hit-btn.double { background-color: #48bb78; }
+.hit-btn.triple { background-color: #ed8936; }
+.hit-btn.homerun { background-color: #9f7aea; }
+
+.out-btn {
+    background-color: #718096;
+    color: white;
+}
+
+.other-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Bottom Section */
+.bottom-section {
+    background: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Tabs */
+.tab-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-buttons {
+    display: flex;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #edf2f7;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    background-color: var(--card-background);
+}
+
+.tab-content {
+    display: none;
+    padding: 1rem;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Teams Tab */
+.teams-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.team-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+.team-header {
+    margin-bottom: 1rem;
+}
+
+.team-name-input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 0.25rem;
+}
+
+.team-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.lineup-header {
+    display: flex;
+    padding: 0.5rem;
+    background-color: var(--background-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.order-col { width: 30px; text-align: center; }
+.name-col { flex: 1; }
+.number-col { width: 50px; text-align: center; }
+.position-col { width: 60px; text-align: center; }
+.actions-col { width: 60px; text-align: center; }
+
+.lineup-list {
+    min-height: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.player-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.player-row:hover {
+    background-color: var(--background-color);
+}
+
+.player-row.current-batter {
+    background-color: #fef3c7;
+    border-left: 3px solid var(--accent-color);
+}
+
+.player-row input {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.player-row input:focus {
+    border-color: var(--border-color);
+    background: white;
+    outline: none;
+}
+
+.player-row .name-input {
+    flex: 1;
+    width: 100%;
+}
+
+.player-row .number-input {
+    width: 40px;
+    text-align: center;
+}
+
+.player-row select {
+    width: 55px;
+    padding: 0.25rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.player-row .btn-remove {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Play Log Tab */
+.play-log-container {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.play-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.play-log {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+}
+
+.play-entry {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+}
+
+.play-entry:last-child {
+    border-bottom: none;
+}
+
+.play-entry .play-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.play-entry .play-inning {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+.play-entry .play-description {
+    margin-top: 0.25rem;
+}
+
+.play-entry.hit { border-left: 3px solid var(--success-color); }
+.play-entry.out { border-left: 3px solid var(--danger-color); }
+.play-entry.walk { border-left: 3px solid var(--ball-color); }
+.play-entry.score { border-left: 3px solid var(--warning-color); background-color: #fef3c7; }
+
+/* Box Score Tab */
+.box-score-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.box-score-container h3 {
+    margin: 1rem 0 0.5rem;
+    color: var(--primary-color);
+}
+
+.box-score-container h3:first-child {
+    margin-top: 0;
+}
+
+.box-score-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.box-score-table th,
+.box-score-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.box-score-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 500;
+}
+
+.box-score-table th:first-child,
+.box-score-table td:first-child {
+    text-align: left;
+}
+
+.box-score-table tr:nth-child(even) {
+    background-color: var(--background-color);
+}
+
+/* Statistics Tab */
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stats-panel {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.stats-panel h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.stat-card {
+    background-color: var(--background-color);
+    padding: 1rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Chart */
+.chart-container {
+    height: 200px;
+}
+
+.pitch-bar-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 100%;
+    padding: 1rem;
+}
+
+.bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+}
+
+.bar {
+    width: 40px;
+    min-height: 5px;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.3s ease;
+}
+
+.bar.balls { background-color: var(--ball-color); }
+.bar.strikes { background-color: var(--strike-color); }
+.bar.fouls { background-color: var(--foul-color); }
+.bar.inplay { background-color: var(--secondary-color); }
+
+.bar-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.bar-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Saved Games List */
+.saved-games-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.saved-game-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.saved-game-item:hover {
+    background-color: var(--background-color);
+}
+
+.saved-game-item:last-child {
+    border-bottom: none;
+}
+
+.saved-game-info {
+    flex: 1;
+}
+
+.saved-game-name {
+    font-weight: 500;
+}
+
+.saved-game-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.saved-game-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .field-controls-container {
+        grid-template-columns: 1fr;
+    }
+
+    .baseball-field {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .teams-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-status {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .at-bat-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tab-buttons {
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        flex: 1 1 50%;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 0.5rem;
+    }
+
+    .pitch-btn,
+    .hit-btn,
+    .out-btn,
+    .other-btn {
+        min-width: auto;
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+
+    .score-table {
+        font-size: 0.75rem;
+    }
+
+    .score-table th,
+    .score-table td {
+        padding: 0.25rem;
+    }
+}
